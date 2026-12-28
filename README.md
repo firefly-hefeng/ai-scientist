@@ -47,3 +47,7 @@ python -B ai-scientist/scripts/arena.py trees lineage
 - [trees](trees/) 保存带来源的公开数据、分析代码及冻结的评审和实测记录。Git 保留这两个目录的原始字节，以便跨系统核对摘要。
 
 研究方法参考 [Google Co-Scientist 公开论文](https://arxiv.org/html/2502.18864v1)。本仓库是独立实现，不包含 Google 内部代码或模型。
+
+## 开源许可
+
+本项目的原创软件和文档使用 [MIT 许可](LICENSE)。示例中的树木测量值来自 [R datasets 的 trees](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/trees.html)，通过 [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/index.html) 获取。原始测量值和外部文献不另行授予 MIT 许可。数据镜像未确定全部原始数据的具体许可，复用时请核对来源。
