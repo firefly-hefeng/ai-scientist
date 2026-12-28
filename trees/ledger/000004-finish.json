@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-28T02:57:05.975658+00:00",
+  "previous": "eedacf89fcd83f5276fee1bd52001ff045060233d9cc3b705103b33e538b4f27",
+  "data": {
+    "selected": "C2",
+    "decision": "supported",
+    "evidence": "31 棵树，MAE 2.8791→2.1731 ft³，Δ 0.7060，24/31 改善。删树后范围 0.5437 至 0.8771，31/31 为正。放宽直径曲线后仍有增益。C2 的绝对误差比 A1 略高，检验的是组内增量。",
+    "limitations": "继续使用同批树。两种直径曲线都保留了对数尺度最小二乘，未检验 R2 或独立样本。无因果或外推结论。",
+    "next": "达到两轮预算，停止。若获新授权可在独立树群按冻结方案验证。",
+    "files": [
+      "round2.py",
+      "evaluate.py",
+      "C2.json",
+      "C2.csv"
+    ],
+    "command": "python -B round2.py"
+  },
+  "hashes": {
+    "round2.py": "5531ecb6c5d111afc0d5d347c10ccc5bfb68a34642ff1913a634bf4d70a6f253",
+    "evaluate.py": "5e0f53ab392f55cb862a7f7c86fe6cdecebefadb4e7defdcb1ab52c4d8bd13da",
+    "C2.json": "976ded46f83d33e9abebb08888a724d38d19793563c11acff51cdc4646cf148d",
+    "C2.csv": "4bce756b4dea2277e9c9e4721fc7aac2050d6707dbe9dd3c5fbe53a1231daabc"
+  }
+}

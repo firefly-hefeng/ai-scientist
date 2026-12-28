@@ -1,0 +1,3 @@
+# Preserve the exact installed skill and the byte hashes in the example ledger.
+ai-scientist/** -text
+trees/** -text

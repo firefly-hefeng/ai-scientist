@@ -1,0 +1,225 @@
+"""Run a study round using the host's agent tools and a local, replayable tournament."""
+import argparse
+import json
+from pathlib import Path
+
+from ledger import append, create, digest, fields, history, read, require
+from tournament import candidates, check_vote, packets, rank, tag
+
+
+def directory(root, number):
+    return root / "arena" / f"{number:06d}"
+
+
+def dispatch(config, prior, result):
+    common = dict(question=config["question"], brief=config["brief"])
+    if prior:
+        # Only aggregate exploration feedback goes to builders. Never recycle confirmation data.
+        common["feedback"] = {key: result[key] for key in ("decision", "evidence", "limitations", "next")}
+        common["tested"] = prior["selected"]
+        common["parents"] = prior["candidates"]
+        common["priority_only"] = prior["elo"]
+        goals = ("针对上轮受检验父项，指出观测到的失败或边界，修复或简化并给出新预测。",
+                 "从竞争解释出发，组合不同亲本或提出能区分混杂的新预测，保留强对照。")
+    else:
+        goals = ("根据已有证据提出简洁可检验的解释和可执行检验。",
+                 "提出强替代或混杂解释，设计可以推翻首选解释的检验。")
+    goals = config.get("directions", goals)
+    return dict(common=common, prompts={f"P{i}": g for i, g in enumerate(goals, 1)},
+                schema="Return JSON id, author (task name), family, claim, prediction, falsifier, test. "
+                       "Children also need parents (IDs), operator (ground/repair/simplify/combine/diverge), "
+                       "change (which observation motivates the new discriminating prediction).")
+
+
+def aligned(folder, config, old, previous):
+    obj = read(folder / "pool.json")
+    require(obj["config"] == tag(config), "Changed round since preparation")
+    active = candidates(obj["pool"], old, previous, config["team"])
+    schedule, panels = packets(config, active)
+    return active, schedule, panels
+
+
+def collect(folder, active, panels, publish=False):
+    ballots = {}
+    for slot, packet in panels.items():
+        path = folder / f"{slot}.json"
+        if publish and not path.exists():
+            create(path, packet)
+        require(read(path) == packet, "Changed review packet")
+        path = folder / f"{slot}-vote.json"
+        if path.exists():
+            vote = read(path)
+            require(vote["slot"] == slot, "Wrong slot")
+            check_vote(vote, panels, active, ballots)
+            ballots[slot] = vote
+    return ballots
+
+
+def replay(root, records):
+    old, prior, latest, count = {}, None, None, 0
+    for i, plan in enumerate(records[::2], 1):
+        if "arena" not in plan:
+            prior = None
+            continue
+        folder = directory(root, i)
+        config = read(folder / "round.json")
+        base = digest(root / "ledger" / f"{2*i-2:06d}-finish.json") if i > 1 else None
+        require(config["base"] == base and config["round"] == i, "Round disconnected from ledger")
+        active, schedule, panels = aligned(folder, config, old, prior and prior["selected"])
+        ballots = collect(folder, active, panels)
+        result = rank(active, schedule, panels, ballots)
+        require(result == read(folder / "rank.json"), "Ranking replay mismatch")
+        selection = plan["arena"]["selected"]
+        c = active[selection]
+        require((plan["question"], plan["hypothesis"], plan["prediction"], plan["falsifier"],
+                 plan["test"]) == (config["question"], c["claim"], c["prediction"], c["falsifier"],
+                                   c["test"]), "Selection does not match plan")
+        old.update(active)
+        latest = dict(selected=selection, candidates=active, elo=result["elo"])
+        prior = latest if plan["mode"] == "exploration" else None
+        count += 1
+    return old, prior, latest, count
+
+
+def lineage(root, records, old):
+    """Preserve untested branches and all decisions rather than a single best result."""
+    nodes = {key: dict(family=h["family"], claim=h["claim"], parents=h.get("parents", []),
+                       test=h["test"], prediction=h["prediction"], falsifier=h["falsifier"],
+                       operator=h.get("operator", "origin"), change=h.get("change"),
+                       appearances=[], tests=[]) for key, h in old.items()}
+    for i, plan in enumerate(records[::2], 1):
+        if "arena" not in plan:
+            continue
+        scores = read(directory(root, i) / "rank.json")["elo"]
+        for cid, score in scores.items():
+            nodes[cid]["appearances"].append(dict(round=i, elo=score))
+        result = records[2*i-1] if len(records) >= 2*i else {}
+        nodes[plan["arena"]["selected"]]["tests"].append(dict(
+            round=i, mode=plan["mode"], split=plan["split"],
+            decision=result.get("decision", "pending"), evidence=result.get("evidence")))
+    return nodes
+
+
+def execute(root, action, data=None):
+    # All mutations are single-writer. Host workers only return proposals or ballots.
+    records, head = history(root)
+    old, prior, latest, count = replay(root, records)
+    if action == "lineage":
+        return lineage(root, records, old)
+    number = len(records) // 2 + 1
+    folder = directory(root, number)
+    start = folder / "round.json"
+    status = dict(events=len(records), tournaments=count, round=number, head=head)
+    if latest:
+        status["last_tournament"] = dict(selected=latest["selected"], elo=latest["elo"])
+    if len(records) % 2:
+        status.update(next="finish", plan=records[-1],
+                      via="arena.py" if "arena" in records[-1] else "ledger.py")
+        if action in ("status", "verify"):
+            return status
+        require(action == "finish" and "arena" in records[-1], "Finish outstanding plan using its original workflow")
+        fields(data, "decision evidence limitations next")
+        require(data["decision"] == "blocked" or len(set(data.get("files", []))) >= 2,
+                "Attach code and separate result files")
+        chosen = records[-1]["arena"]["selected"]
+        require(data.get("selected") == chosen, "Result must identify selected candidate")
+        return append(root, records, head, "finish", data)
+    if records:
+        status["last_result"] = records[-1]
+    if action == "begin":
+        fields(data, "question brief team")
+        require(data["team"] in ("parallel", "serial", "solo"), "Invalid team")
+        require(not start.exists(), "Round exists; use status")
+        if records and "arena" in records[-2]:
+            require(data["question"] == records[-2]["question"], "Use a fresh study for another question")
+        config = dict(round=number, base=head, question=data["question"], brief=data["brief"], team=data["team"])
+        if "directions" in data:
+            directions = data["directions"]
+            require(isinstance(directions, list) and directions and
+                    all(isinstance(d, str) and d.strip() for d in directions), "Invalid directions")
+            config["directions"] = directions
+        if "review_pairs" in data:
+            pairs = data["review_pairs"]
+            require(type(pairs) is int and pairs > 0 and config["team"] != "solo",
+                    "review_pairs is a positive integer for a multi-agent panel")
+            config["review_pairs"] = pairs
+        config["tasks"] = dispatch(config, prior, records[-1] if records else None)
+        create(start, config)
+        return config
+    if not start.exists():
+        require(action in ("status", "verify"), "Run begin first")
+        return dict(status, next="review" if records else "begin", available="begin")
+    config = read(start)
+    require(config["base"] == head and config["round"] == number, "Stale round")
+    status["team"] = config["team"]
+    poolfile = folder / "pool.json"
+    if action == "prepare":
+        candidates(data, old, prior and prior["selected"], config["team"])
+        create(poolfile, dict(config=tag(config), pool=data))
+    if not poolfile.exists():
+        require(action in ("status", "verify"), "Run prepare first")
+        return dict(status, next="prepare", tasks=config["tasks"])
+    active, schedule, panels = aligned(folder, config, old, prior and prior["selected"])
+    if action in ("status", "verify") and any(not (folder / f"{s}.json").is_file() for s in panels):
+        return dict(status, next="packets")
+    ballots = collect(folder, active, panels, publish=action in ("prepare", "packets"))
+    if action in ("prepare", "packets"):
+        return dict(packets=[str(folder / f"{slot}.json") for slot in panels if slot not in ballots])
+    if action == "vote":
+        check_vote(data, panels, active, ballots)
+        create(folder / (data["slot"] + "-vote.json"), data)
+        ballots[data["slot"]] = data
+    missing = sorted(panels.keys() - ballots.keys())
+    if missing:
+        require(action in ("vote", "status", "verify"), "Pending votes: " + str(missing))
+        return dict(status, next="vote", missing=missing)
+    result = rank(active, schedule, panels, ballots)
+    rankfile = folder / "rank.json"
+    if action == "rank" and not rankfile.exists():
+        create(rankfile, result)
+    if not rankfile.exists():
+        require(action in ("vote", "status", "verify"), "Run rank before plan")
+        return dict(status, next="rank")
+    require(read(rankfile) == result, "Ranking replay mismatch")
+    if action == "rank":
+        return result
+    if action in ("verify", "status"):
+        return dict(status, next="plan", ranking=result)
+    require(action == "plan", "Expected plan")
+    fields(data, "selected reason rules")
+    require(data.get("mode") in ("exploration", "simulation"),
+            "Use ledger.py for separate confirmation without tournament feedback")
+    require(all((p["mode"] == "simulation") == (data["mode"] == "simulation")
+                for p in records[::2]), "Keep simulations in a separate study")
+    require(isinstance(data.get("files"), list) and data["files"], "Freeze study code or protocol")
+    key = data["selected"]
+    require(key in active, "Unknown selection")
+    item = active[key]
+    files = [start, poolfile, rankfile]
+    for slot in panels:
+        files.extend([folder / f"{slot}.json", folder / f"{slot}-vote.json"])
+    plan = dict(data, arena=dict(selected=key, team=config["team"], round=number),
+                question=config["question"], hypothesis=item["claim"], prediction=item["prediction"],
+                falsifier=item["falsifier"], test=item["test"],
+                files=data["files"] + [p.relative_to(root).as_posix() for p in files])
+    return append(root, records, head, "plan", plan)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("action", choices="begin prepare packets vote rank plan finish status verify lineage".split())
+    parser.add_argument("file", nargs="?", type=Path)
+    args = parser.parse_args()
+    needs_file = args.action in ("begin", "prepare", "vote", "plan", "finish")
+    require(bool(args.file) == needs_file, "Pass a JSON file only for begin, prepare, vote, plan, finish")
+    result = execute(args.directory.resolve(), args.action, read(args.file) if args.file else None)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, KeyError, OSError, TypeError) as exc:
+        raise SystemExit(str(exc))
+

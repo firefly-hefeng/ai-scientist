@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 科学家"
+  short_description: "同级智能体协作探索科学问题，按需评审假设，以实测证据修正判断"
+  default_prompt: "用 $ai-scientist 研究我的问题，让同级智能体独立调查最关键的分歧，用真实数据检验并据此更新判断。"

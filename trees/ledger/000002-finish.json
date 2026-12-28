@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-28T02:55:16.486597+00:00",
+  "previous": "7e2c6e7aef4024e91d546b9872107262b50a9b64666ab112a88d3de7761f8dee",
+  "data": {
+    "selected": "A1",
+    "decision": "supported",
+    "evidence": "31棵树，留一配对 MAE 2.7874→2.0238 ft³，Δ 0.7635，24/31 改善。逐一删树复算范围 0.5640 至 0.9087，均为正。",
+    "limitations": "单一幂律可能遗漏直径曲率，7棵树未获益。训练拟合对数误差，但评估原尺度 MAE。仅探索。",
+    "next": "检验放宽直径曲率限制或改变误差模型后是否仍有树高增益。",
+    "files": [
+      "round1.py",
+      "evaluate.py",
+      "A1.json",
+      "A1.csv"
+    ],
+    "command": "python -B round1.py"
+  },
+  "hashes": {
+    "round1.py": "6bb1847a428690ebca83262ece5a0e5541f9639e0b5d4ad6d395038b751a8841",
+    "evaluate.py": "5e0f53ab392f55cb862a7f7c86fe6cdecebefadb4e7defdcb1ab52c4d8bd13da",
+    "A1.json": "e81edc3a905b3cbe7cb03602f21b17716fa6e74e72aff46cf68eb465f770db73",
+    "A1.csv": "6c4b184b946add14359e37309be63c506563bfa9530dcff2e5f1e5e5d5f04f10"
+  }
+}

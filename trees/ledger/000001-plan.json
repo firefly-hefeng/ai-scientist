@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-28T02:55:04.293738+00:00",
+  "previous": null,
+  "data": {
+    "selected": "A1",
+    "reason": "两位评审均优先选择自由指数的嵌套模型，可估计直径指数，再检验树高额外价值。反序重放首位相同。",
+    "rules": "共两轮探索，每轮一个主要比较，全部31棵树，遇到重复ID、缺失、非正值或降秩停止。确定性算法。Δ≥0.25且删树后均为正才支持，Δ≤0反驳增益方向，其余证据不足。门槛仅作演示，敏感性范围不是置信区间，无显著性主张。",
+    "mode": "exploration",
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/datasets/trees.csv 参考 https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/trees.html，R文档介绍过类似模型，此处仅复测。",
+    "unit": "一棵树，无法分层控制采样地点。",
+    "split": "R-trees-31-LOTO",
+    "metric": "Δ MAE (ft³)，逐树配对，同训练划分。",
+    "comparator": "ln(V)~1+ln(D)",
+    "files": [
+      "trees.csv",
+      "evaluate.py",
+      "round1.py",
+      "arena/000001/round.json",
+      "arena/000001/pool.json",
+      "arena/000001/rank.json",
+      "arena/000001/J1.json",
+      "arena/000001/J1-vote.json",
+      "arena/000001/J2.json",
+      "arena/000001/J2-vote.json"
+    ],
+    "arena": {
+      "selected": "A1",
+      "team": "parallel",
+      "round": 1
+    },
+    "question": "黑樱桃树的树高 H 在已知直径 D 后能否改善材积 V 的留一树预测？",
+    "hypothesis": "允许直径和树高的幂指数由训练数据分别估计时，树高能提供直径之外的材积预测信息。",
+    "prediction": "基线 MAE 减去候选模型 MAE 至少为 0.25 立方英尺，且逐一删去任意一棵树后重跑留一验证，该差值均为正。",
+    "falsifier": "全样本留一 MAE 的改善小于 0.25 立方英尺，或任一次删树重跑后的改善小于等于零。",
+    "test": "基线为 ln(V)=a+b·ln(D)，候选为 ln(V)=a+b·ln(D)+c·ln(H)。每折仅用训练树分别以普通最小二乘估计全部系数，对留出树的预测取指数还原到立方英尺，不做均值偏差校正。以同一棵树的基线绝对误差减去候选绝对误差，对全部 31 棵树取平均。再逐一删除一棵树，在剩余 30 棵树上从头执行留一拟合和配对比较，检查每次平均差值的符号。"
+  },
+  "hashes": {
+    "trees.csv": "7547a8a919872cf39d2e77db7a2945e1abe258e0c40e3f2482586103fa2f7948",
+    "evaluate.py": "5e0f53ab392f55cb862a7f7c86fe6cdecebefadb4e7defdcb1ab52c4d8bd13da",
+    "round1.py": "6bb1847a428690ebca83262ece5a0e5541f9639e0b5d4ad6d395038b751a8841",
+    "arena/000001/round.json": "cc8da00ca514e14aed9924ad8ef56c3f123c246957d68d7e3b39f08a1298fc1a",
+    "arena/000001/pool.json": "ff5df6eccb6db9b0cdec2b51b99140d3dba2ec9028717901e39400dff23aaf92",
+    "arena/000001/rank.json": "525fd66e144c27666a4b63b1f673c4a5704ffd32922646bfb9f31cf029de1fb6",
+    "arena/000001/J1.json": "94a92d58937b1c87fbc78417dab129ffdba890973ad771be8112102e0348133e",
+    "arena/000001/J1-vote.json": "b429dae57f2ab4bb27bd9453fe2ea6cbe518c6d1751b5ca8153a9415c97355b4",
+    "arena/000001/J2.json": "4e9492173a19e3462a93765c54ea600de22b3cbfff54c26984b1f971fe046df3",
+    "arena/000001/J2-vote.json": "eccf3f0af6d625a3da361dd96ef34b228c1221bea31a2c7d0accdb6d9a8509b6"
+  }
+}

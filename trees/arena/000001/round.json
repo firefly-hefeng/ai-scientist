@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "base": null,
+  "question": "黑樱桃树的树高 H 在已知直径 D 后能否改善材积 V 的留一树预测？",
+  "brief": "R trees 31 棵树，D 英寸，H 英尺，V 立方英尺。探索性预设 Δ=基线MAE减候选MAE，门槛0.25立方英尺，逐一删树复算检查方向。单轮只验证一项，优先区分树高增量与直径建模不足。",
+  "team": "parallel",
+  "tasks": {
+    "common": {
+      "question": "黑樱桃树的树高 H 在已知直径 D 后能否改善材积 V 的留一树预测？",
+      "brief": "R trees 31 棵树，D 英寸，H 英尺，V 立方英尺。探索性预设 Δ=基线MAE减候选MAE，门槛0.25立方英尺，逐一删树复算检查方向。单轮只验证一项，优先区分树高增量与直径建模不足。"
+    },
+    "prompts": {
+      "P1": "根据已有证据提出简洁可检验的解释和可执行检验。",
+      "P2": "提出强替代或混杂解释，设计可以推翻首选解释的检验。"
+    },
+    "schema": "Return JSON id, author (task name), family, claim, prediction, falsifier, test. Children also need parents (IDs), operator (ground/repair/simplify/combine/diverge), change (which observation motivates the new discriminating prediction)."
+  }
+}
