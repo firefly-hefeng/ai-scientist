@@ -1,4 +1,4 @@
 interface:
   display_name: "AI 科学家"
-  short_description: "同级科研协作，追查文献遗漏与关键反例，用实测证据改进研究设计"
+  short_description: "同级科研协作，排查漏检，比较假设关系，跨轮复核评审与实测证据"
   default_prompt: "用 $ai-scientist 研究我的问题，追查可能改变判断的遗漏和反例，选择信息量最大的检验并按证据推进。"

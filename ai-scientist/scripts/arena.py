@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from ledger import append, create, digest, fields, history, last_event, read, require
+from study_review import handoff, mermaid, proximity, relations, review
 from tournament import candidates, check_vote, packets, rank, tag
 
 
@@ -38,6 +39,7 @@ def aligned(folder, config, old, previous):
     obj = read(folder / "pool.json")
     require(obj["config"] == tag(config), "Changed round since preparation")
     active = candidates(obj["pool"], old, previous, config["team"])
+    relations(obj["pool"], {**old, **active})
     schedule, panels = packets(config, active)
     return active, schedule, panels
 
@@ -85,12 +87,16 @@ def replay(root, records):
     return old, prior, latest, count
 
 
-def lineage(root, records, old):
-    """Preserve untested branches and all decisions rather than a single best result."""
-    nodes = {key: dict(family=h["family"], claim=h["claim"], parents=h.get("parents", []),
+def hypothesis_nodes(old):
+    return {key: dict(family=h["family"], claim=h["claim"], parents=h.get("parents", []),
                        test=h["test"], prediction=h["prediction"], falsifier=h["falsifier"],
                        operator=h.get("operator", "origin"), change=h.get("change"),
                        appearances=[], tests=[], empirical_rounds=[]) for key, h in old.items()}
+
+
+def lineage(root, records, old):
+    """Preserve untested branches and all decisions rather than a single best result."""
+    nodes = hypothesis_nodes(old)
     for i, plan in enumerate(records[::2], 1):
         if "arena" not in plan:
             continue
@@ -108,12 +114,42 @@ def lineage(root, records, old):
     return nodes
 
 
+def study_view(root, records, old, prior, head, action, notes):
+    nodes = lineage(root, records, old)
+    if action == "meta-review":
+        return review(root, records, nodes, notes)
+    # Include prepared hypotheses before a vote without disclosing any partial ballots.
+    number = len(records) // 2 + 1
+    folder = directory(root, number)
+    links = review(root, records, nodes)["relations"]
+    if (folder / "round.json").exists():
+        config = read(folder / "round.json")
+        if len(records) % 2:
+            require("arena" in records[-1], "Unexpected active round")
+        else:
+            require(config["base"] == head and config["round"] == number, "Stale round")
+        links.extend(relations(config, nodes))
+        if (folder / "pool.json").exists():
+            saved = read(folder / "pool.json")
+            require(saved["config"] == tag(config), "Changed round since preparation")
+            pool = saved["pool"]
+            if not len(records) % 2:
+                active = candidates(pool, old, prior and prior["selected"], config["team"])
+                nodes.update(hypothesis_nodes({k: h for k, h in active.items() if k not in old}))
+            links.extend(relations(pool, nodes))
+    if notes is not None:
+        links.extend(relations(notes, nodes))
+    return proximity(nodes, links)
+
+
 def execute(root, action, data=None):
     # All mutations are single-writer. Host workers only return proposals or ballots.
     records, head = history(root)
     old, prior, latest, count = replay(root, records)
     if action == "lineage":
         return lineage(root, records, old)
+    if action in ("proximity", "meta-review"):
+        return study_view(root, records, old, prior, head, action, data)
     number = len(records) // 2 + 1
     folder = directory(root, number)
     start = folder / "round.json"
@@ -156,6 +192,14 @@ def execute(root, action, data=None):
                 and records[-1]["decision"] == "blocked"):
             blocked = records[-2]["arena"]["selected"]
         config["tasks"] = dispatch(config, prior, last_event(records) if records else None, blocked)
+        nodes = lineage(root, records, old)
+        summary = review(root, records, nodes, data, config["question"])
+        for key in ("relations", "insights"):
+            if data.get(key):
+                config[key] = data[key]
+        if summary["rounds"] or nodes:
+            graph = proximity(nodes, summary["relations"])
+            config["tasks"]["common"].update(handoff(summary, graph))
         create(start, config)
         return config
     if not start.exists():
@@ -166,7 +210,8 @@ def execute(root, action, data=None):
     status["team"] = config["team"]
     poolfile = folder / "pool.json"
     if action == "prepare":
-        candidates(data, old, prior and prior["selected"], config["team"])
+        proposed = candidates(data, old, prior and prior["selected"], config["team"])
+        relations(data, {**old, **proposed})
         create(poolfile, dict(config=tag(config), pool=data))
     if not poolfile.exists():
         require(action in ("status", "verify"), "Run prepare first")
@@ -220,13 +265,16 @@ def execute(root, action, data=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("action", choices="begin prepare packets vote rank plan finish status verify lineage".split())
+    parser.add_argument("action", choices="begin prepare packets vote rank plan finish status verify lineage proximity meta-review".split())
     parser.add_argument("file", nargs="?", type=Path)
+    parser.add_argument("--mermaid", action="store_true", help="Render proximity as Mermaid source")
     args = parser.parse_args()
     needs_file = args.action in ("begin", "prepare", "vote", "plan", "finish")
-    require(bool(args.file) == needs_file, "Pass a JSON file only for begin, prepare, vote, plan, finish")
+    require(args.action in ("proximity", "meta-review") or bool(args.file) == needs_file,
+            "Pass JSON for begin, prepare, vote, plan, finish; optional for proximity and meta-review")
+    require(not args.mermaid or args.action == "proximity", "Use --mermaid with proximity")
     result = execute(args.directory.resolve(), args.action, read(args.file) if args.file else None)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(mermaid(result) if args.mermaid else json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
