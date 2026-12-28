@@ -26,7 +26,7 @@ def norm(text):
 def candidates(pool, old, tested, team):
     fields(pool, "synthesis")
     new, carry = pool["candidates"], pool.get("carry", [])
-    require(isinstance(new, list) and new and isinstance(carry, list), "Provide new candidates and optional carry list")
+    require(isinstance(new, list) and isinstance(carry, list), "Provide candidates and optional carry list")
     require(len(carry) == len(set(carry)) and set(carry) <= old.keys(), "Unknown or duplicate carry")
     active = {cid: old[cid] for cid in carry}
     ids = {norm(cid) for cid in old}

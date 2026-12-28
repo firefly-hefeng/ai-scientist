@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from arena import execute
-from ledger import append, history, read
+from ledger import append, history, last_event, read
 from tournament import candidates, elo, packets, rank
 
 
@@ -177,8 +177,39 @@ class ArenaTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Split already"):
             append(self.root,records,head,"plan",plan)
         append(self.root,records,head,"plan",dict(plan,split="unseen"))
+        self.assertEqual(self.run_cli("status")["plan"]["stage"], "pending")
         append(self.root,*history(self.root),"finish",dict(self.output,evidence="private outcome"))
+        for action in ("status", "verify"):
+            self.assertNotIn("private outcome",str(self.run_cli(action)))
+        self.assertTrue(last_event(history(self.root)[0])["redacted"])
         self.assertNotIn("private outcome",str(self.run_cli("begin",self.config)["tasks"]))
+        self.assertNotIn("private outcome",str(self.run_cli("status")))
+
+    def test_blocked_is_not_evidence_and_original_pool_can_be_retried(self):
+        self.selection()
+        self.run_cli("finish", dict(self.output, decision="blocked", files=[],
+                                    evidence="No observations", limitations="Access missing"))
+        self.assertEqual(self.run_cli("lineage")["A"]["empirical_rounds"], [])
+        common = self.run_cli("begin", self.config)["tasks"]["common"]
+        self.assertEqual(common["blocked"]["selected"], "A")
+        self.assertNotIn("tested", common)
+        self.assertNotIn("feedback", common)
+        files = self.run_cli("prepare", dict(self.pool, candidates=[], carry=["A","B"]))["packets"]
+        for path in files:
+            self.run_cli("vote", ballot(read(Path(path)), "tie"))
+        self.run_cli("rank")
+        self.run_cli("plan", self.plan)
+        self.run_cli("finish", self.output)
+        self.assertEqual(self.run_cli("lineage")["A"]["empirical_rounds"], [2])
+        self.assertEqual(self.run_cli("verify")["tournaments"], 2)
+
+    def test_simulated_support_is_not_an_observed_result(self):
+        self.plan["mode"] = "simulation"
+        self.selection()
+        self.run_cli("finish", dict(self.output, decision="supported"))
+        self.assertEqual(self.run_cli("status")["last_result"]["mode"], "simulation")
+        self.assertEqual(self.run_cli("lineage")["A"]["empirical_rounds"], [])
+        self.assertNotIn("tested", self.run_cli("begin", self.config)["tasks"]["common"])
 
     def test_legacy(self):
         plan = dict(self.plan,hypothesis="h",prediction="p",falsifier="f",question="Q")

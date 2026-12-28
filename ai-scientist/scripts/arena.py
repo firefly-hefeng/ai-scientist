@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from ledger import append, create, digest, fields, history, read, require
+from ledger import append, create, digest, fields, history, last_event, read, require
 from tournament import candidates, check_vote, packets, rank, tag
 
 
@@ -11,15 +11,18 @@ def directory(root, number):
     return root / "arena" / f"{number:06d}"
 
 
-def dispatch(config, prior, result):
+def dispatch(config, prior, result, blocked=None):
     common = dict(question=config["question"], brief=config["brief"])
-    if prior:
+    if blocked:
+        common["blocked"] = dict(selected=blocked, reason=result["limitations"], next=result["next"])
+        goals = ("核对阻塞能否解除，原检验能否按原方案恢复。", "检查有没有能区分原解释的其他证据来源。")
+    elif prior:
         # Only aggregate exploration feedback goes to builders. Never recycle confirmation data.
         common["feedback"] = {key: result[key] for key in ("decision", "evidence", "limitations", "next")}
         common["tested"] = prior["selected"]
         common["parents"] = prior["candidates"]
         common["priority_only"] = prior["elo"]
-        goals = ("针对上轮受检验父项，指出观测到的失败或边界，修复或简化并给出新预测。",
+        goals = ("检查上轮观察改变了哪些判断，找出仍然成立的替代解释或测量问题。",
                  "从竞争解释出发，组合不同亲本或提出能区分混杂的新预测，保留强对照。")
     else:
         goals = ("根据已有证据提出简洁可检验的解释和可执行检验。",
@@ -76,7 +79,8 @@ def replay(root, records):
                                    c["test"]), "Selection does not match plan")
         old.update(active)
         latest = dict(selected=selection, candidates=active, elo=result["elo"])
-        prior = latest if plan["mode"] == "exploration" else None
+        completed = len(records) >= 2*i and records[2*i-1]["decision"] != "blocked"
+        prior = latest if plan["mode"] == "exploration" and completed else None
         count += 1
     return old, prior, latest, count
 
@@ -86,7 +90,7 @@ def lineage(root, records, old):
     nodes = {key: dict(family=h["family"], claim=h["claim"], parents=h.get("parents", []),
                        test=h["test"], prediction=h["prediction"], falsifier=h["falsifier"],
                        operator=h.get("operator", "origin"), change=h.get("change"),
-                       appearances=[], tests=[]) for key, h in old.items()}
+                       appearances=[], tests=[], empirical_rounds=[]) for key, h in old.items()}
     for i, plan in enumerate(records[::2], 1):
         if "arena" not in plan:
             continue
@@ -94,7 +98,11 @@ def lineage(root, records, old):
         for cid, score in scores.items():
             nodes[cid]["appearances"].append(dict(round=i, elo=score))
         result = records[2*i-1] if len(records) >= 2*i else {}
-        nodes[plan["arena"]["selected"]]["tests"].append(dict(
+        node = nodes[plan["arena"]["selected"]]
+        if plan["mode"] == "exploration" and result.get("decision") in (
+                "supported", "contradicted", "inconclusive"):
+            node["empirical_rounds"].append(i)
+        node["tests"].append(dict(
             round=i, mode=plan["mode"], split=plan["split"],
             decision=result.get("decision", "pending"), evidence=result.get("evidence")))
     return nodes
@@ -113,7 +121,7 @@ def execute(root, action, data=None):
     if latest:
         status["last_tournament"] = dict(selected=latest["selected"], elo=latest["elo"])
     if len(records) % 2:
-        status.update(next="finish", plan=records[-1],
+        status.update(next="finish", plan=last_event(records),
                       via="arena.py" if "arena" in records[-1] else "ledger.py")
         if action in ("status", "verify"):
             return status
@@ -125,7 +133,7 @@ def execute(root, action, data=None):
         require(data.get("selected") == chosen, "Result must identify selected candidate")
         return append(root, records, head, "finish", data)
     if records:
-        status["last_result"] = records[-1]
+        status["last_result"] = last_event(records)
     if action == "begin":
         fields(data, "question brief team")
         require(data["team"] in ("parallel", "serial", "solo"), "Invalid team")
@@ -143,7 +151,11 @@ def execute(root, action, data=None):
             require(type(pairs) is int and pairs > 0 and config["team"] != "solo",
                     "review_pairs is a positive integer for a multi-agent panel")
             config["review_pairs"] = pairs
-        config["tasks"] = dispatch(config, prior, records[-1] if records else None)
+        blocked = None
+        if (records and "arena" in records[-2] and records[-2]["mode"] == "exploration"
+                and records[-1]["decision"] == "blocked"):
+            blocked = records[-2]["arena"]["selected"]
+        config["tasks"] = dispatch(config, prior, last_event(records) if records else None, blocked)
         create(start, config)
         return config
     if not start.exists():

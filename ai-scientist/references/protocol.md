@@ -42,13 +42,15 @@ python -B A D lineage
 {
   "synthesis":"P1 与 P2 分别分析增量与曲率，两种解释的对照不同。两者保留。",
   "candidates":[
-    {"id":"A1","author":"P1","family":"异速生长","claim":"树高含额外信息","prediction":"树高使 MAE 降低至少 0.25 立方英尺","falsifier":"增益未达阈值","test":"比较对数直径回归与加入对数树高的模型"},
-    {"id":"B1","author":"P2","family":"曲率混杂","claim":"直径趋势能解释表观增益","prediction":"控制直径二次趋势后增益低于阈值","falsifier":"控制后仍有稳定增益","test":"两个模型均拟合直径二次项，比较加入树高前后 MAE"}
+    {"id":"A1","author":"P1","family":"异速生长","claim":"在本样本的指定模型中树高有增量信息","prediction":"留一 MAE 降低至少 0.25 立方英尺","falsifier":"在此样本和规则下增益未达阈值，不据此外推总体","test":"比较对数直径回归与加入对数树高的模型"},
+    {"id":"B1","author":"P2","family":"曲率混杂","claim":"允许直径曲率后本样本不再过门槛","prediction":"控制直径二次趋势后留一 MAE 增益低于 0.25 立方英尺","falsifier":"控制后仍达到同一门槛","test":"两个模型均拟合直径二次项，比较加入树高前后 MAE"}
   ]
 }
 ```
 
 示例展示结构，真实稿还需写足单位、估计方法、反例与判定规则。竞赛需要至少两项可区分的解释。ID 用英文字母开头，可带数字、下划线和短横线。脚本检查重复 ID、规范化后完全相同的预测与检验。语义近重复由主持人审查。
+
+若研究的是总体效应，用适合采样与依赖结构的精度评估来区分支持、能排除与尚不能区分。固定样本是否过门槛只说明该样本。调研会改变排序时，主持人可在 brief 放入核查过的共同证据及反方材料，在 synthesis 说明还有哪些漏检风险。检索记录可沿用项目笔记，也可作为 plan 的 files 附件冻结。不要向盲评包暴露作者身份或独立确认结果。
 
 下一轮 begin 自动给出上轮探索的实测摘要、父项和待检验问题。prepare 的 candidates 仅放新项，原样保留的旧项列在同级 carry 数组，如 ["B1"]。沿用上轮观察时记录实测父项。若证据促使转向独立问题，填入与 candidates 同级的 pivot 说明理由，不虚构父子关系。新子项在普通字段外增加以下字段。
 
@@ -82,10 +84,14 @@ plan 自动带入选中候选的主张、预测、反证和检验，冻结本轮
 {"selected":"A1","decision":"inconclusive","evidence":"填写真实分母、效应与不确定性","limitations":"写明混杂与信息不足","next":"写明下一项区分性检验或停止理由","command":"python analysis1.py","files":["analysis1.py","metrics1.json"]}
 ```
 
-decision 取 supported、contradicted、inconclusive 或 blocked。除 blocked 外附代码和单独的结果文件。blocked 保留失败原因和恢复条件。模拟用 simulation，另建目录。D/ledger 保存事件与文件摘要，D/arena 保存逐轮审查材料。lineage 展示已登记候选的父子关系、各轮偏好分和实测历史，tests 为空表示未测。verify 复算分数和核对文件，不重新执行科学分析。摘要用于发现意外改动，无法证明原始记录完全真实，保留 head 以便核对。
+decision 取 supported、contradicted、inconclusive 或 blocked。除 blocked 外附代码和单独的结果文件。blocked 用 limitations 和 next 保留失败原因和恢复条件。恢复时可用空 candidates 与 carry 列出原候选重新比较，不必捏造新发现或改写假设。模拟用 simulation，另建目录。
+
+D/ledger 保存事件与文件摘要，D/arena 保存逐轮审查材料。lineage 的 tests 包括待完成、受阻及模拟记录。empirical_rounds 只列已登记完成的实测探索，包括结果未决的检验。空列表代表没有这类实测。verify 复算分数和核对文件，不重新执行科学分析。摘要用于发现意外改动，无法证明原始记录完全真实，保留 head 以便核对。
 
 ### 五、单项计划、旧版研究与确认
 
 直接用 python -B L D plan 输入文件，完成后用 python -B L D finish 结果文件。单项计划在上述计划中去掉 selected、reason，另填非空 question、hypothesis、prediction、falsifier。结果去掉 selected。status、verify 同理。旧版计划和结果无需迁移。旧版没有参赛记录，接续时第一场不虚构父项，把旧证据写进允许分享的 brief。
 
 独立确认只用 L，在没有待办竞赛时单独登记 mode 为 confirmation，并写明 independence、未接触的稳定 split、冻结代码、模型版本和划分清单。不能把确认结果喂回进化任务。D 内同名已使用划分会被拒绝再次确认。别名、不同目录、同一个体重叠和历史暴露仍需另查清单。不要靠改名、复制目录或重开实验绕过保护。
+
+两个脚本的 status 与 verify 默认隐藏最新确认计划和结果的正文，保留阶段提示和账本摘要。确认执行者可依授权读取对应的原始记录。此功能只减少意外展示，文件仍保存在本地，不能替代权限隔离。需要严格盲法时让确认执行方独立保管原始结果和数据。

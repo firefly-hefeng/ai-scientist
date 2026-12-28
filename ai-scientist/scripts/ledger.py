@@ -76,6 +76,16 @@ def history(root, verify=True):
     return records, previous
 
 
+def last_event(records):
+    """Show routine progress without disclosing a holdout outcome to new investigators."""
+    finished = len(records) % 2 == 0
+    plan = records[-2] if finished else records[-1]
+    if plan["mode"] == "confirmation":
+        return {"mode": "confirmation", "stage": "recorded" if finished else "pending",
+                "redacted": True}
+    return dict(records[-1], mode=plan["mode"])
+
+
 def append(root, records, previous, action, data):
     frozen = root / "ledger"
     expected = "finish" if len(records) % 2 else "plan"
@@ -120,7 +130,7 @@ def main():
     if args.action in ("status", "verify"):
         require(records, "No recorded events")
         used = {p["split"].strip().casefold() for p in records[::2] if p["mode"] == "confirmation"}
-        print(json.dumps(dict(events=len(records), next=expected, last=records[-1],
+        print(json.dumps(dict(events=len(records), next=expected, last=last_event(records),
                               reserved=sorted(used), head=previous), ensure_ascii=False))
         return
     require(args.action == expected and args.file, "Expected " + expected + " FILE")
