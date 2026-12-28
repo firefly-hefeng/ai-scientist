@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 9.03 Build 0)  -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 510.2362 445.9843" enable-background="new 0 0 510.2362 445.9843" xml:space="preserve" width="180mm" height="157.3333mm" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">AI Scientist 科研工作流</title>
+  <desc id="diagram-desc">明确科学问题后，按需要选择调研、并行假设探索或直接实测。评审排序和独立确认可选。复核证据后，修正假设或报告结论与局限。</desc>
+  <g id="Paper">
+    <rect y="0" fill="#FFFFFF" width="510.2362" height="445.9843"/>
+  </g>
+  <g id="Routes">
+    <g id="Explore">
+      <line fill="none" stroke="#496579" stroke-width="1.4173" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="255.1181" y1="56.2205" x2="255.1181" y2="82.6772"/>
+      <polygon fill="#496579" points="255.1181,86.9291 252.2835,81.2598 257.9528,81.2598   "/>
+    </g>
+    <g id="Literature_only">
+      <polyline fill="none" stroke="#496579" stroke-width="1.4173" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="    255.1181,69.9213 59.5276,69.9213 59.5276,82.6772   "/>
+      <polygon fill="#496579" points="59.5276,86.9291 56.6929,81.2598 62.3622,81.2598   "/>
+    </g>
+    <g id="Existing_prediction">
+      <polyline fill="none" stroke="#496579" stroke-width="1.4173" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="    255.1181,69.9213 450.7086,69.9213 450.7086,82.6772   "/>
+      <polygon fill="#496579" points="450.7086,86.9291 447.874,81.2598 453.5433,81.2598   "/>
+    </g>
+    <circle fill="#496579" cx="255.1181" cy="69.9213" r="2.1732"/>
+    <g id="Consultation_to_report">
+      <polyline fill="none" stroke="#496579" stroke-width="1.4173" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="    59.5276,171.9685 59.5276,191.3386 35.9055,191.3386 35.9055,414.8032 130.3937,414.8032   "/>
+      <polygon fill="#496579" points="134.6457,414.8032 128.9764,417.6378 128.9764,411.9685   "/>
+    </g>
+    <g id="Direct_test">
+      <polyline fill="none" stroke="#496579" stroke-width="1.4173" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="    450.7086,171.9685 450.7086,281.1024 379.8425,281.1024   "/>
+      <polygon fill="#496579" points="375.5905,281.1024 381.2599,278.2677 381.2599,283.937   "/>
+    </g>
+    <g id="Prioritize">
+      <line fill="none" stroke="#496579" stroke-width="1.4173" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="255.1181" y1="171.9685" x2="255.1181" y2="188.0315"/>
+      <polygon fill="#496579" points="255.1181,192.2835 252.2835,186.6142 257.9528,186.6142   "/>
+    </g>
+    <g id="Test">
+      <line fill="none" stroke="#496579" stroke-width="1.4173" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="255.1181" y1="236.2205" x2="255.1181" y2="252.2835"/>
+      <polygon fill="#496579" points="255.1181,256.5354 252.2835,250.8661 257.9528,250.8661   "/>
+    </g>
+    <g id="Interpret">
+      <line fill="none" stroke="#496579" stroke-width="1.4173" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="255.1181" y1="305.6693" x2="255.1181" y2="321.2599"/>
+      <polygon fill="#496579" points="255.1181,325.5118 252.2835,319.8425 257.9528,319.8425   "/>
+    </g>
+    <g id="Conclude">
+      <line fill="none" stroke="#496579" stroke-width="1.4173" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="255.1181" y1="372.2835" x2="255.1181" y2="388.3465"/>
+      <polygon fill="#496579" points="255.1181,392.5984 252.2835,386.9291 257.9528,386.9291   "/>
+    </g>
+    <g id="Revise">
+      <polyline fill="none" stroke="#116F78" stroke-width="1.6535" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="    134.6457,348.6614 89.7638,348.6614 89.7638,297.6378   "/>
+      <polygon fill="#116F78" points="89.7638,293.3858 92.5984,299.0551 86.9291,299.0551   "/>
+    </g>
+    <g id="New_predictions">
+      <polyline fill="none" stroke="#116F78" stroke-width="1.6535" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="    89.7638,218.7402 89.7638,188.9764 120,188.9764 120,151.1811 130.3937,151.1811   "/>
+      <polygon fill="#116F78" points="134.6457,151.1811 128.9764,154.0157 128.9764,148.3465   "/>
+    </g>
+    <g id="Separate_confirmation">
+      <line fill="none" stroke="#496579" stroke-width="1.3228" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="3.7795,3.3071" x1="375.5905" y1="348.6614" x2="397.7953" y2="348.6614"/>
+      <polygon fill="#496579" points="402.0472,348.6614 396.378,351.4961 396.378,345.8268   "/>
+    </g>
+    <g id="Record_separately">
+      <polyline fill="none" stroke="#496579" stroke-width="1.3228" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="3.7795,3.3071" points="    450.7086,382.2047 450.7086,414.8032 379.8425,414.8032   "/>
+      <polygon fill="#496579" points="375.5905,414.8032 381.2599,411.9685 381.2599,417.6378   "/>
+    </g>
+  </g>
+  <g id="Research">
+    <g id="Research_question">
+      <path fill="#142F43" d="M134.6457,50.0787v-32.126c0-3.6378,2.9764-6.6142,6.6142-6.6142h227.7165    c3.6378,0,6.6142,2.9764,6.6142,6.6142v32.126c0,3.6378-2.9764,6.6142-6.6142,6.6142H141.2598    C137.622,56.6929,134.6457,53.7165,134.6457,50.0787z"/>
+      <g id="target">
+        <circle fill="none" stroke="#FFFFFF" stroke-width="1.3772" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="157.2283" cy="35.0551" r="8.315"/>
+        <circle fill="none" stroke="#FFFFFF" stroke-width="1.3772" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="157.2283" cy="35.0551" r="4.6772"/>
+        <circle fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.3772" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="157.2283" cy="35.0551" r="1.0394"/>
+        <line fill="none" stroke="#FFFFFF" stroke-width="1.3772" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="157.2283" y1="35.0551" x2="165.5433" y2="26.7402"/>
+        <polyline fill="none" stroke="#FFFFFF" stroke-width="1.3772" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     162.4252,29.8583 162.9449,25.7008 166.063,23.1024 166.063,26.2205 169.1811,26.2205 166.063,29.3386 162.4252,29.8583    "/>
+      </g>
+      <text id="明确科学问题" transform="matrix(1 0 0 1 227.2442 30.0847)" fill="#FFFFFF" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="13.7008px" font-weight="700">明确科学问题</text>
+      <text id="界定研究对象_x3001_比较基线和判断标准" transform="matrix(1 0 0 1 192.7559 45.8363)" fill="#D1E7EF" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="9.4488px">界定研究对象、比较基线和判断标准</text>
+    </g>
+    <g id="Consultation">
+      <path fill="#EAF3F7" stroke="#BCD1DB" stroke-width="0.9449" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="    M11.3386,166.2992V92.5984c0-3.1181,2.5512-5.6693,5.6693-5.6693h85.0394c3.1181,0,5.6693,2.5512,5.6693,5.6693v73.7008    c0,3.1181-2.5512,5.6693-5.6693,5.6693H17.0079C13.8898,171.9685,11.3386,169.4173,11.3386,166.2992z"/>
+      <g id="book">
+        <polyline fill="none" stroke="#496579" stroke-width="1.1581" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     51.6614,98.2913 54.7205,98.2913 57.3425,98.7283 59.5276,100.0394 61.7126,98.7283 64.3346,98.2913 67.3937,98.2913      67.3937,110.0906 63.8976,110.0906 61.2756,110.5276 59.5276,111.8386 57.7795,110.5276 55.1575,110.0906 51.6614,110.0906      51.6614,98.2913    "/>
+        <line fill="none" stroke="#496579" stroke-width="1.1581" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="59.5276" y1="100.0394" x2="59.5276" y2="111.8386"/>
+        <line fill="none" stroke="#496579" stroke-width="1.1581" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="53.8465" y1="101.7874" x2="56.9055" y2="102.2244"/>
+        <line fill="none" stroke="#496579" stroke-width="1.1581" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="65.2087" y1="101.7874" x2="62.1496" y2="102.2244"/>
+        <line fill="none" stroke="#496579" stroke-width="1.1581" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="53.8465" y1="104.8465" x2="56.9055" y2="105.2835"/>
+        <line fill="none" stroke="#496579" stroke-width="1.1581" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="65.2087" y1="104.8465" x2="62.1496" y2="105.2835"/>
+      </g>
+      <text id="只需调研" transform="matrix(1 0 0 1 35.9057 129.2048)" fill="#142F43" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="11.811px" font-weight="700">只需调研</text>
+      <text id="核对原始证据" transform="matrix(1 0 0 1 31.1813 147.4112)" fill="#385366" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="9.4488px">核对原始证据</text>
+      <text id="解释文献分歧" transform="matrix(1 0 0 1 31.1813 161.1121)" fill="#385366" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="9.4488px">解释文献分歧</text>
+    </g>
+    <g id="Direct_validation">
+      <path fill="#EAF3F7" stroke="#BCD1DB" stroke-width="0.9449" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="    M402.5197,166.2992V92.5984c0-3.1181,2.5512-5.6693,5.6693-5.6693h85.0394c3.1181,0,5.6693,2.5512,5.6693,5.6693v73.7008    c0,3.1181-2.5512,5.6693-5.6693,5.6693H408.189C405.0709,171.9685,402.5197,169.4173,402.5197,166.2992z"/>
+      <g id="paper">
+        <path fill="none" stroke="#496579" stroke-width="1.1581" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="     M445.0276,110.9646V97.8543c0-0.4807,0.3933-0.874,0.874-0.874h9.6142c0.4807,0,0.874,0.3933,0.874,0.874v13.1102     c0,0.4807-0.3933,0.874-0.874,0.874h-9.6142C445.4209,111.8386,445.0276,111.4453,445.0276,110.9646z"/>
+        <line fill="none" stroke="#496579" stroke-width="1.1581" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="447.6496" y1="100.0394" x2="453.3307" y2="100.0394"/>
+        <line fill="none" stroke="#496579" stroke-width="1.1581" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="447.6496" y1="102.6614" x2="451.1457" y2="102.6614"/>
+        <polyline fill="none" stroke="#496579" stroke-width="1.1581" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     448.0866,107.0315 450.2717,109.2165 454.2047,105.2835    "/>
+      </g>
+      <text id="预测已明确" transform="matrix(1 0 0 1 421.181 129.2048)" fill="#142F43" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="11.811px" font-weight="700">预测已明确</text>
+      <text id="选定对照与指标" transform="matrix(1 0 0 1 417.6375 147.4112)" fill="#385366" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="9.4488px">选定对照与指标</text>
+      <text id="直接进入实测" transform="matrix(1 0 0 1 422.3621 161.1121)" fill="#385366" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="9.4488px">直接进入实测</text>
+    </g>
+    <g id="Parallel_investigation">
+      <path fill="#EBF7F5" stroke="#559F9F" stroke-width="1.0394" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="    M134.6457,166.2992V92.5984c0-3.1181,2.5512-5.6693,5.6693-5.6693h229.6063c3.1181,0,5.6693,2.5512,5.6693,5.6693v73.7008    c0,3.1181-2.5512,5.6693-5.6693,5.6693H140.315C137.1969,171.9685,134.6457,169.4173,134.6457,166.2992z"/>
+      <text id="同级智能体并行探索" transform="matrix(1 0 0 1 197.7167 106.8099)" fill="#0F6167" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12.7559px" font-weight="700">同级智能体并行探索</text>
+      <line fill="none" stroke="#A9CFCC" stroke-width="0.7559" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="146.4567" y1="116.2205" x2="363.7795" y2="116.2205"/>
+      <g id="search">
+        <circle fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="178.8189" cy="132.0472" r="5.374"/>
+        <line fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="182.9528" y1="136.1811" x2="187.5" y2="140.7283"/>
+        <line fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="176.3386" y1="131.2205" x2="181.2992" y2="131.2205"/>
+        <line fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="176.3386" y1="133.7008" x2="179.2323" y2="133.7008"/>
+      </g>
+      <text id="追查文献" transform="matrix(1 0 0 1 159.6849 158.5439)" fill="#142F43" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="10.3937px" font-weight="700">追查文献</text>
+      <g id="branch">
+        <polyline fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     250.1575,133.7008 255.1181,133.7008 255.1181,128.7402 259.6653,128.7402    "/>
+        <polyline fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     255.1181,133.7008 255.1181,138.6614 259.6653,138.6614    "/>
+        <circle fill="#FFFFFF" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="249.3307" cy="133.7008" r="1.6535"/>
+        <circle fill="#FFFFFF" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="260.9055" cy="128.7402" r="1.6535"/>
+        <circle fill="#FFFFFF" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="260.9055" cy="138.6614" r="1.6535"/>
+      </g>
+      <text id="提出假设" transform="matrix(1 0 0 1 234.3309 158.5439)" fill="#142F43" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="10.3937px" font-weight="700">提出假设</text>
+      <g id="test">
+        <polyline fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     322.7362,128.7402 324.8032,130.8071 328.1102,127.5    "/>
+        <line fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="331.0039" y1="129.1535" x2="336.7914" y2="129.1535"/>
+        <line fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="323.1496" y1="135.7677" x2="327.2835" y2="139.9016"/>
+        <line fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="323.1496" y1="139.9016" x2="327.2835" y2="135.7677"/>
+        <line fill="none" stroke="#116F78" stroke-width="1.0955" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="331.0039" y1="137.8346" x2="336.7914" y2="137.8346"/>
+      </g>
+      <text id="寻找反例" transform="matrix(1 0 0 1 308.9763 158.5439)" fill="#142F43" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="10.3937px" font-weight="700">寻找反例</text>
+    </g>
+    <g id="Optional_review">
+      <path fill="#FFF6E5" stroke="#BE7932" stroke-width="1.1339" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="3.7795,3.3071" d="    M134.6457,230.5512v-32.5984c0-3.1181,2.5512-5.6693,5.6693-5.6693h229.6063c3.1181,0,5.6693,2.5512,5.6693,5.6693v32.5984    c0,3.1181-2.5512,5.6693-5.6693,5.6693H140.315C137.1969,236.2205,134.6457,233.6693,134.6457,230.5512z"/>
+      <g id="rank">
+        <path fill="none" stroke="#995513" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="     M151.6535,220.6299v-5.6693c0-0.5197,0.4252-0.9449,0.9449-0.9449h1.8898c0.5197,0,0.9449,0.4252,0.9449,0.9449v5.6693     c0,0.5197-0.4252,0.9449-0.9449,0.9449h-1.8898C152.0787,221.5748,151.6535,221.1496,151.6535,220.6299z"/>
+        <path fill="none" stroke="#995513" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="     M157.7953,220.6299v-11.811c0-0.5197,0.4252-0.9449,0.9449-0.9449h1.8898c0.5197,0,0.9449,0.4252,0.9449,0.9449v11.811     c0,0.5197-0.4252,0.9449-0.9449,0.9449h-1.8898C158.2205,221.5748,157.7953,221.1496,157.7953,220.6299z"/>
+        <path fill="none" stroke="#995513" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="     M163.937,220.6299v-8.5039c0-0.5197,0.4252-0.9449,0.9449-0.9449h1.8898c0.5197,0,0.9449,0.4252,0.9449,0.9449v8.5039     c0,0.5197-0.4252,0.9449-0.9449,0.9449h-1.8898C164.3622,221.5748,163.937,221.1496,163.937,220.6299z"/>
+      </g>
+      <text id="匿名评审与_Elo_排序_xFF08_可选_xFF09_" transform="matrix(1 0 0 1 196.532 209.9925)" fill="#995513" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="11.811px" font-weight="700">匿名评审与 Elo 排序（可选）</text>
+      <text id="多个方案难取舍时_xFF0C_决定先检验哪一个" transform="matrix(1 0 0 1 188.9767 226.3088)" fill="#714825" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="9.4488px">多个方案难取舍时，决定先检验哪一个</text>
+    </g>
+    <g id="Validation">
+      <path fill="#116F78" d="M134.6457,300v-37.7953c0-3.1181,2.5512-5.6693,5.6693-5.6693h229.6063    c3.1181,0,5.6693,2.5512,5.6693,5.6693V300c0,3.1181-2.5512,5.6693-5.6693,5.6693H140.315    C137.1969,305.6693,134.6457,303.1181,134.6457,300z"/>
+      <g id="data">
+        <polyline fill="none" stroke="#FFFFFF" stroke-width="1.2833" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     150.9803,273.8386 150.9803,288.8504 167.9291,288.8504    "/>
+        <polyline fill="none" stroke="#FFFFFF" stroke-width="1.2833" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     154.3701,284.9764 158.7283,279.1653 162.1181,281.5866 167.4449,274.3228    "/>
+        <circle fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.2833" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="154.3701" cy="284.9764" r="0.9685"/>
+        <circle fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.2833" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="158.7283" cy="279.1653" r="0.9685"/>
+        <circle fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.2833" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="162.1181" cy="281.5866" r="0.9685"/>
+        <circle fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.2833" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="167.4449" cy="274.3228" r="0.9685"/>
+      </g>
+      <text id="用真实数据检验" transform="matrix(1 0 0 1 224.6457 275.9439)" fill="#FFFFFF" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12.7559px" font-weight="700">用真实数据检验</text>
+      <text id="先定判据_xFF0C_再计算效应与不确定性" transform="matrix(1 0 0 1 198.4255 293.868)" fill="#E2F8F6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="9.4488px">先定判据，再计算效应与不确定性</text>
+    </g>
+    <g id="Synthesis">
+      <path fill="#EBF7F5" stroke="#559F9F" stroke-width="1.0394" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="    M134.6457,366.6142v-35.4331c0-3.1181,2.5512-5.6693,5.6693-5.6693h229.6063c3.1181,0,5.6693,2.5512,5.6693,5.6693v35.4331    c0,3.1181-2.5512,5.6693-5.6693,5.6693H140.315C137.1969,372.2835,134.6457,369.7323,134.6457,366.6142z"/>
+      <g id="merge">
+        <polyline fill="none" stroke="#116F78" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     151.6535,342.9921 156.378,342.9921 161.1024,348.6614 165.8268,348.6614    "/>
+        <polyline fill="none" stroke="#116F78" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     151.6535,354.3307 156.378,354.3307 161.1024,348.6614    "/>
+        <circle fill="#FFFFFF" stroke="#116F78" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="151.6535" cy="342.9921" r="1.4173"/>
+        <circle fill="#FFFFFF" stroke="#116F78" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="151.6535" cy="354.3307" r="1.4173"/>
+        <circle fill="#FFFFFF" stroke="#116F78" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="165.8268" cy="348.6614" r="1.8898"/>
+      </g>
+      <text id="证据足以回答问题吗_xFF1F_" transform="matrix(1 0 0 1 205.5119 344.4478)" fill="#0F6167" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12.7559px" font-weight="700">证据足以回答问题吗？</text>
+      <text id="复核关键结果_xFF0C_检查其他解释" transform="matrix(1 0 0 1 207.8742 361.4266)" fill="#142F43" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="9.4488px">复核关键结果，检查其他解释</text>
+    </g>
+    <g id="Report">
+      <path fill="#142F43" d="M134.6457,429.9213v-30.7087c0-3.6378,2.9764-6.6142,6.6142-6.6142h227.7165    c3.6378,0,6.6142,2.9764,6.6142,6.6142v30.7087c0,3.6378-2.9764,6.6142-6.6142,6.6142H141.2598    C137.622,436.5354,134.6457,433.5591,134.6457,429.9213z"/>
+      <g id="report">
+        <path fill="none" stroke="#FFFFFF" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="     M153.0709,421.4173v-14.1732c0-0.5197,0.4252-0.9449,0.9449-0.9449h10.3937c0.5197,0,0.9449,0.4252,0.9449,0.9449v14.1732     c0,0.5197-0.4252,0.9449-0.9449,0.9449h-10.3937C153.4961,422.3622,153.0709,421.937,153.0709,421.4173z"/>
+        <line fill="none" stroke="#FFFFFF" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="155.9055" y1="409.6063" x2="162.0472" y2="409.6063"/>
+        <line fill="none" stroke="#FFFFFF" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="155.9055" y1="412.9134" x2="162.0472" y2="412.9134"/>
+        <line fill="none" stroke="#FFFFFF" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="155.9055" y1="416.2205" x2="162.0472" y2="416.2205"/>
+        <line fill="none" stroke="#FFFFFF" stroke-width="1.252" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="155.9055" y1="419.5276" x2="159.2126" y2="419.5276"/>
+      </g>
+      <text id="报告结论与局限" transform="matrix(1 0 0 1 224.6457 410.5897)" fill="#FFFFFF" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12.7559px" font-weight="700">报告结论与局限</text>
+      <text id="保留反例_x3001_证据缺口和续研记录" transform="matrix(1 0 0 1 203.1496 426.1518)" fill="#D1E7EF" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="9.4488px">保留反例、证据缺口和续研记录</text>
+    </g>
+  </g>
+  <g id="Feedback_and_confirmation">
+    <g id="Evolution">
+      <path fill="#FFFFFF" stroke="#559F9F" stroke-width="1.1811" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="    M52.9134,287.7165v-63.3071c0-3.1181,2.5512-5.6693,5.6693-5.6693h62.3622c3.1181,0,5.6693,2.5512,5.6693,5.6693v63.3071    c0,3.1181-2.5512,5.6693-5.6693,5.6693H58.5827C55.4646,293.3858,52.9134,290.8347,52.9134,287.7165z"/>
+      <g id="loop">
+        <polyline fill="none" stroke="#116F78" stroke-width="1.0016" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     84.0945,232.9134 84.8504,229.8898 87.4961,227.6221 91.2756,227.6221 93.9213,229.1339 95.4331,231.7795    "/>
+        <polyline fill="none" stroke="#116F78" stroke-width="1.0016" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     95.4331,228 95.4331,231.7795 92.0315,231.7795    "/>
+        <polyline fill="none" stroke="#116F78" stroke-width="1.0016" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     95.4331,233.6693 94.6772,236.315 92.0315,238.5827 88.252,238.5827 85.6063,237.0709 84.0945,234.4252    "/>
+        <polyline fill="none" stroke="#116F78" stroke-width="1.0016" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="     84.0945,238.2047 84.0945,234.4252 87.4961,234.4252    "/>
+      </g>
+      <text id="修正假设" transform="matrix(1 0 0 1 67.0866 256.6217)" fill="#0F6167" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="11.3386px" font-weight="700">修正假设</text>
+      <text id="合并或拆分" transform="matrix(1 0 0 1 67.323 272.466)" fill="#385366" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="8.9764px">合并或拆分</text>
+      <text id="提出新预测" transform="matrix(1 0 0 1 67.323 285.222)" fill="#385366" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="8.9764px">提出新预测</text>
+    </g>
+    <g id="Independent_confirmation">
+      <path fill="#FFFFFF" stroke="#849FAF" stroke-width="1.1339" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="3.7795,3.3071" d="    M402.5197,376.5354v-55.2756c0-3.1181,2.5512-5.6693,5.6693-5.6693h85.0394c3.1181,0,5.6693,2.5512,5.6693,5.6693v55.2756    c0,3.1181-2.5512,5.6693-5.6693,5.6693H408.189C405.0709,382.2047,402.5197,379.6535,402.5197,376.5354z"/>
+      <text id="独立确认_xFF08_可选_xFF09_" transform="matrix(1 0 0 1 414.3308 333.2058)" fill="#142F43" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="9.9213px" font-weight="700">独立确认（可选）</text>
+      <text id="另行获得授权" transform="matrix(1 0 0 1 423.7791 349.0018)" fill="#385366" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="8.9764px">另行获得授权</text>
+      <text id="按冻结方案检验" transform="matrix(1 0 0 1 419.2913 362.2299)" fill="#385366" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="8.9764px">按冻结方案检验</text>
+      <text id="未使用的新数据" transform="matrix(1 0 0 1 419.2913 374.5137)" fill="#385366" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="8.9764px">未使用的新数据</text>
+    </g>
+    <g id="Decision_cues">
+      <text id="仍可检验" transform="matrix(1 0 0 1 94.9604 340.8133)" fill="#116F78" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="8.5039px" font-weight="700">仍可检验</text>
+      <text id="已有答案或缺少关键输入" transform="matrix(1 0 0 1 268.8188 384.7639)" fill="#385366" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="8.5039px">已有答案或缺少关键输入</text>
+    </g>
+  </g>
+</svg>
